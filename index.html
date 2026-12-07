@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SSCal | Sistemas de calidad, control y planeación de obra en CDMX</title>
+<meta name="description" content="Proyectos, planeación de obras y control físico y financiero bajo un sistema de calidad. Atención directa en CDMX. Platica tu obra por WhatsApp.">
+<meta name="theme-color" content="#0B2A4A">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="SSCal">
+<meta property="og:title" content="SSCal | Sistemas de calidad, control y planeación de obra en CDMX">
+<meta property="og:description" content="Proyectos, planeación de obras y control físico y financiero bajo un sistema de calidad. Atención directa en CDMX.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%230B2A4A'/%3E%3Cpath d='M11 13H27V21H13V29H29' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Crect x='29' y='29' width='6' height='6' fill='%23FFC21A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>
+document.documentElement.classList.add('js');
+setTimeout(function(){ if(!window.__sscal){ document.documentElement.classList.add('js-failsafe'); } }, 7000);
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Servicios en Sistemas de Calidad en Construcción",
+  "alternateName": "SSCal",
+  "description": "Proyectos, planeación de obras, control físico y financiero de obra y sistemas de calidad en construcción.",
+  "telephone": "+52 55 7500 8779",
+  "email": "sbconstruccionesmexico@gmail.com",
+  "areaServed": "Ciudad de México",
+  "address": { "@type": "PostalAddress", "addressLocality": "Ciudad de México", "addressCountry": "MX" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿Qué servicios ofrece SSCal?", "acceptedAnswer": { "@type": "Answer", "text": "Proyectos, planeación de obras, control físico y financiero y sistemas de calidad en construcción." } },
+    { "@type": "Question", "name": "¿Desde dónde atiende?", "acceptedAnswer": { "@type": "Answer", "text": "Desde la Ciudad de México; cuéntame dónde está tu obra y revisamos cómo apoyarte." } },
+    { "@type": "Question", "name": "¿Cómo empiezo?", "acceptedAnswer": { "@type": "Answer", "text": "Escríbeme por WhatsApp con qué vas a construir y en qué etapa estás; con eso decidimos el siguiente paso." } },
+    { "@type": "Question", "name": "¿Cuál es el horario de atención?", "acceptedAnswer": { "@type": "Answer", "text": "De 8:00 a 19:00 h." } },
+    { "@type": "Question", "name": "¿Puedo pedir apoyo si mi obra ya empezó?", "acceptedAnswer": { "@type": "Answer", "text": "El control físico y financiero se puede incorporar en una obra en marcha; lo revisamos caso por caso." } }
+  ]
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- Sprite: logo provisional -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo" viewBox="0 0 40 40">
+    <rect width="40" height="40" rx="6" style="fill:var(--lg-bg,#0B2A4A)"/>
+    <path d="M11 13H27V21H13V29H29" fill="none" stroke-width="4" stroke-linejoin="miter" style="stroke:var(--lg-fg,#fff)"/>
+    <rect x="29" y="29" width="6" height="6" fill="#FFC21A"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#manifiesto">Saltar al contenido</a>
+
+<!-- Cargador -->
+<div id="cargador" role="status" aria-live="polite">
+  <div class="cargador__in">
+    <svg class="cargador__logo" viewBox="0 0 40 40" aria-hidden="true" style="--lg-bg:#fff;--lg-fg:#0B2A4A"><use href="#logo"/></svg>
+    <div class="vial" aria-hidden="true"><i class="vial__m"></i><i class="vial__m"></i><span class="burbuja"></span></div>
+    <p class="cargador__t mono" id="cargadorT">Preparando el expediente</p>
+  </div>
+</div>
+
+<div class="progreso" aria-hidden="true"></div>
+<aside class="regla" aria-hidden="true"><div class="regla__tri"></div><div class="regla__lab mono" id="reglaLab">01 INICIO</div></aside>
+<div class="cursor" aria-hidden="true"></div>
+
+<!-- Header -->
+<header class="hdr" id="hdr">
+  <div class="hdr__in">
+    <a class="logo" href="#inicio" aria-label="SSCal, ir al inicio">
+      <svg class="logo__m" viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg>
+      <span class="logo__t"><b>SSCal</b><small class="mono">SISTEMAS DE CALIDAD EN CONSTRUCCIÓN</small></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#capas">Servicios</a>
+      <a href="#metodo">Método</a>
+      <a href="#curva">Control</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn--p btn--sm hdr__cta" href="#contacto" data-wa-msg="Hola, quiero hablar de mi obra con usted">Hablemos de mi obra</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span></button>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Menú móvil">
+    <a href="#capas">Servicios</a>
+    <a href="#metodo">Método</a>
+    <a href="#curva">Control</a>
+    <a href="#expediente">Expediente</a>
+    <a href="#contacto">Contacto</a>
+    <a class="btn btn--p" href="#contacto" data-wa-msg="Hola, quiero hablar de mi obra con usted">Hablemos de mi obra</a>
+  </nav>
+</div>
+
+<main id="main">
+
+<!-- 6.1 HERO -->
+<section id="inicio" class="hero" aria-labelledby="h1">
+  <canvas id="malla" class="hero__malla" aria-hidden="true"></canvas>
+  <div class="hero__grid wrap">
+    <div class="hero__txt">
+      <p class="over mono rv" data-hero><i class="blink"></i>SISTEMAS DE CALIDAD EN CONSTRUCCIÓN · CDMX</p>
+      <h1 id="h1" class="mask hero__h1" data-hero>
+        <span class="mask__l"><span class="mask__in" style="--l:0">La obra sale</span></span>
+        <span class="mask__l"><span class="mask__in" style="--l:1">como se proyectó,</span></span>
+        <span class="mask__l"><span class="mask__in" style="--l:2"><span class="marca">sin sorpresas.</span></span></span>
+      </h1>
+      <p class="hero__sub rv" data-hero style="--d:300ms">Proyecto, planeación y control físico y financiero de tu obra, con un sistema de calidad que deja evidencia en cada etapa. Trato directo con Salvador Silva Contreras.</p>
+      <div class="hero__cta rv" data-hero style="--d:450ms">
+        <a class="btn btn--p" href="#contacto" data-wa-msg="Hola, quiero ordenar mi obra y platicar con usted">Quiero ordenar mi obra <span aria-hidden="true">→</span></a>
+        <a class="btn btn--s" href="#capas">Ver cómo se controla una obra</a>
+      </div>
+      <p class="hero__hora mono rv" data-hero style="--d:600ms">Atención de 8:00 a 19:00 h · CDMX</p>
+    </div>
+    <div class="hero__torre" id="torreWrap">
+      <div class="torre" id="torre" role="img" aria-label="Ilustración conceptual: edificio isométrico que se levanta nivel por nivel mientras una grúa trabaja y cada nivel se verifica como conforme"></div>
+      <div class="chip chip--a" aria-hidden="true"><span class="mono">AVANCE FÍSICO</span><div class="bar"><i></i></div></div>
+      <div class="chip chip--b" aria-hidden="true"><span class="mono">AVANCE FINANCIERO</span><div class="bar bar--b"><i></i></div><small class="mono">Simulación ilustrativa</small></div>
+      <div class="chip chip--c" aria-hidden="true"><span class="mono">PUNTOS DE CONTROL</span><b>✓</b></div>
+    </div>
+  </div>
+  <div class="scrolli" aria-hidden="true"><i></i><span class="mono">DESLIZA: ASÍ SE CONSTRUYE</span></div>
+</section>
+
+<!-- 6.2 CINTA -->
+<div class="cintas" aria-hidden="true">
+  <div class="cinta cinta--a"><div class="cinta__track mq mq--l"><span>PROYECTO ✦ PLANEACIÓN DE OBRAS ✦ CONTROL FÍSICO ✦ CONTROL FINANCIERO ✦ SISTEMAS DE CALIDAD ✦ </span><span>PROYECTO ✦ PLANEACIÓN DE OBRAS ✦ CONTROL FÍSICO ✦ CONTROL FINANCIERO ✦ SISTEMAS DE CALIDAD ✦ </span><span>PROYECTO ✦ PLANEACIÓN DE OBRAS ✦ CONTROL FÍSICO ✦ CONTROL FINANCIERO ✦ SISTEMAS DE CALIDAD ✦ </span><span>PROYECTO ✦ PLANEACIÓN DE OBRAS ✦ CONTROL FÍSICO ✦ CONTROL FINANCIERO ✦ SISTEMAS DE CALIDAD ✦ </span></div></div>
+  <div class="cinta cinta--b"><div class="cinta__track mq mq--r"><span>PROYECTO ✦ PLANEACIÓN DE OBRAS ✦ CONTROL FÍSICO ✦ CONTROL FINANCIERO ✦ SISTEMAS DE CALIDAD ✦ </span><span>PROYECTO ✦ PLANEACIÓN DE OBRAS ✦ CONTROL FÍSICO ✦ CONTROL FINANCIERO ✦ SISTEMAS DE CALIDAD ✦ </span><span>PROYECTO ✦ PLANEACIÓN DE OBRAS ✦ CONTROL FÍSICO ✦ CONTROL FINANCIERO ✦ SISTEMAS DE CALIDAD ✦ </span><span>PROYECTO ✦ PLANEACIÓN DE OBRAS ✦ CONTROL FÍSICO ✦ CONTROL FINANCIERO ✦ SISTEMAS DE CALIDAD ✦ </span></div></div>
+</div>
+
+<!-- 6.3 MANIFIESTO -->
+<section id="manifiesto" class="manif" data-pin aria-labelledby="t-manif">
+  <div class="manif__sticky">
+    <svg class="manif__cota manif__cota--a" viewBox="0 0 200 40" aria-hidden="true"><path d="M2 20H198M2 8V32M198 8V32M12 14L2 20L12 26M188 14L198 20L188 26" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+    <svg class="manif__cota manif__cota--b" viewBox="0 0 40 200" aria-hidden="true"><path d="M20 2V198M8 2H32M8 198H32M14 12L20 2L26 12M14 188L20 198L26 188" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+    <div class="wrap manif__in">
+      <h2 id="t-manif" class="manif__t" data-words>Una obra no se descontrola de golpe. Se descontrola un día sin <em>registro</em>, un cambio sin <em>autorizar</em>, un pago sin <em>respaldo</em>. Aquí se construye con control.</h2>
+      <p class="mono manif__pie">SSCal · PROYECTO · PLANEACIÓN · CONTROL · CALIDAD</p>
+      <a class="btn btn--s manif__cta" href="#contacto">Quiero que mi obra no se descontrole</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6.4 PLANO -->
+<section id="plano" class="plano" data-pin aria-labelledby="t-plano">
+  <div class="plano__sticky">
+    <div class="plano__lienzo">
+      <svg class="plano__svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración conceptual: plano de planta con ejes constructivos, muros, puertas, escalera, cotas y seis puntos de control verificados">
+        <g fill="none" stroke="#8FB4E3" stroke-width="1.2" stroke-dasharray="14 8" data-fade="0.15-0.3">
+          <path d="M200 60V640M480 60V640M760 60V640M1040 60V640"/>
+          <path d="M80 140H1120M80 360H1120M80 580H1120"/>
+        </g>
+        <g font-family="IBM Plex Mono, monospace" font-size="16" fill="#8FB4E3" text-anchor="middle" data-fade="0.15-0.3">
+          <g stroke="#8FB4E3" fill="none"><circle cx="200" cy="40" r="16"/><circle cx="480" cy="40" r="16"/><circle cx="760" cy="40" r="16"/><circle cx="1040" cy="40" r="16"/><circle cx="80" cy="140" r="16"/><circle cx="80" cy="360" r="16"/><circle cx="80" cy="580" r="16"/></g>
+          <text x="200" y="46" stroke="none">A</text><text x="480" y="46">B</text><text x="760" y="46">C</text><text x="1040" y="46">D</text>
+          <text x="80" y="146">1</text><text x="80" y="366">2</text><text x="80" y="586">3</text>
+        </g>
+        <path data-draw="0.25-0.5" pathLength="1" d="M200 140H1040V580H200Z" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="miter"/>
+        <g fill="none" stroke="#fff" stroke-width="6">
+          <path data-draw="0.4-0.6" pathLength="1" d="M480 140V360H200"/>
+          <path data-draw="0.42-0.62" pathLength="1" d="M760 140V300"/>
+          <path data-draw="0.44-0.64" pathLength="1" d="M480 460V580"/>
+          <path data-draw="0.46-0.66" pathLength="1" d="M620 360H1040"/>
+          <path data-draw="0.48-0.68" pathLength="1" d="M760 360V580"/>
+        </g>
+        <g fill="none" stroke="#8FB4E3" stroke-width="2">
+          <path data-draw="0.55-0.7" pathLength="1" d="M300 580V530A50 50 0 0 1 350 580"/>
+          <path data-draw="0.57-0.72" pathLength="1" d="M480 250H430A50 50 0 0 1 480 300"/>
+          <path data-draw="0.59-0.74" pathLength="1" d="M760 220H710A50 50 0 0 1 760 270"/>
+          <path data-draw="0.61-0.76" pathLength="1" d="M900 360V410A50 50 0 0 1 850 360"/>
+          <path data-draw="0.55-0.7" pathLength="1" d="M800 400H960V560H800Z"/>
+          <path data-draw="0.58-0.72" pathLength="1" d="M800 416H960M800 432H960M800 448H960M800 464H960M800 480H960M800 496H960M800 512H960M800 528H960M800 544H960"/>
+        </g>
+        <g fill="none" stroke="#FFC21A" stroke-width="1.5">
+          <path data-draw="0.65-0.75" pathLength="1" d="M200 100H1040M200 90V110M1040 90V110"/>
+          <path data-draw="0.67-0.77" pathLength="1" d="M1100 140V580M1090 140H1110M1090 580H1110"/>
+        </g>
+        <g font-family="IBM Plex Mono, monospace" font-size="16" fill="#FFC21A" text-anchor="middle" data-fade="0.7-0.78">
+          <text x="620" y="92">8.40</text><text x="1135" y="365">4.40</text>
+        </g>
+        <g font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">
+          <g transform="translate(340 250)"><g class="pin" data-pop="0.75-0.8"><circle r="18" fill="#17A673"/><path d="M-7 0L-2 5L8-5" fill="none" stroke="#fff" stroke-width="3"/><text y="38" fill="#fff">01</text></g></g>
+          <g transform="translate(620 250)"><g class="pin" data-pop="0.77-0.82"><circle r="18" fill="#17A673"/><path d="M-7 0L-2 5L8-5" fill="none" stroke="#fff" stroke-width="3"/><text y="38" fill="#fff">02</text></g></g>
+          <g transform="translate(900 230)"><g class="pin" data-pop="0.79-0.84"><circle r="18" fill="#17A673"/><path d="M-7 0L-2 5L8-5" fill="none" stroke="#fff" stroke-width="3"/><text y="38" fill="#fff">03</text></g></g>
+          <g transform="translate(340 470)"><g class="pin" data-pop="0.81-0.86"><circle r="18" fill="#17A673"/><path d="M-7 0L-2 5L8-5" fill="none" stroke="#fff" stroke-width="3"/><text y="38" fill="#fff">04</text></g></g>
+          <g transform="translate(620 520)"><g class="pin" data-pop="0.83-0.88"><circle r="18" fill="#17A673"/><path d="M-7 0L-2 5L8-5" fill="none" stroke="#fff" stroke-width="3"/><text y="38" fill="#fff">05</text></g></g>
+          <g transform="translate(900 480)"><g class="pin" data-pop="0.85-0.9"><circle r="18" fill="#17A673"/><path d="M-7 0L-2 5L8-5" fill="none" stroke="#fff" stroke-width="3"/><text y="38" fill="#fff">06</text></g></g>
+        </g>
+      </svg>
+      <div class="plano__txt">
+        <h2 id="t-plano">Antes de construir, se dibuja. Antes de entregar, se verifica.</h2>
+        <p class="mono">PLANO CON PUNTOS DE CONTROL · ILUSTRACIÓN CONCEPTUAL</p>
+        <a class="btn btn--p" href="#contacto" data-wa-msg="Hola, estoy listo para planear mi obra">Estoy listo para planear mi obra <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6.5 CAPAS -->
+<section id="capas" class="capas" data-scrub aria-labelledby="t-capas">
+  <div class="wrap capas__head">
+    <p class="over mono rv"><i class="blink"></i>SERVICIOS · CINCO CAPAS DE UNA OBRA</p>
+    <h2 id="t-capas" class="rv">Una obra se controla por capas. Cada capa es un servicio.</h2>
+  </div>
+  <div class="capas__grid">
+    <div class="capas__stage" id="stage">
+      <div class="capas__tilt" id="tilt">
+        <div class="capas__sc">
+          <div class="torre3d" aria-hidden="true">
+            <div class="slab" style="--i:0"><svg viewBox="0 0 100 100"><g fill="none" stroke="#1E4F86" stroke-width=".6" stroke-dasharray="3 2"><path d="M20 4V96M50 4V96M80 4V96M4 20H96M4 50H96M4 80H96"/></g><g fill="rgba(30,79,134,.25)" stroke="#0B2A4A" stroke-width="1"><rect x="14" y="14" width="12" height="12"/><rect x="44" y="14" width="12" height="12"/><rect x="74" y="14" width="12" height="12"/><rect x="14" y="44" width="12" height="12"/><rect x="44" y="44" width="12" height="12"/><rect x="74" y="44" width="12" height="12"/><rect x="14" y="74" width="12" height="12"/><rect x="44" y="74" width="12" height="12"/><rect x="74" y="74" width="12" height="12"/></g></svg></div>
+            <div class="slab" style="--i:1"><svg viewBox="0 0 100 100"><g stroke="#0B2A4A" stroke-width="1.6" fill="none"><path d="M20 20H80M20 50H80M20 80H80M20 20V80M50 20V80M80 20V80"/></g><g fill="#0B2A4A"><rect x="17" y="17" width="6" height="6"/><rect x="47" y="17" width="6" height="6"/><rect x="77" y="17" width="6" height="6"/><rect x="17" y="47" width="6" height="6"/><rect x="47" y="47" width="6" height="6"/><rect x="77" y="47" width="6" height="6"/><rect x="17" y="77" width="6" height="6"/><rect x="47" y="77" width="6" height="6"/><rect x="77" y="77" width="6" height="6"/></g></svg></div>
+            <div class="slab" style="--i:2"><svg viewBox="0 0 100 100"><path d="M10 10H90V90H10Z M50 10V55H10 M70 10V40 M50 75V90" fill="none" stroke="#0B2A4A" stroke-width="3"/><g fill="#17A673"><circle cx="30" cy="30" r="4"/><circle cx="70" cy="65" r="4"/><circle cx="30" cy="72" r="4"/></g></svg></div>
+            <div class="slab" style="--i:3"><svg viewBox="0 0 100 100"><g stroke="rgba(11,42,74,.35)" stroke-width=".7" fill="none"><path d="M10 10H90M10 26H90M10 42H90M10 58H90M10 10V58M26 10V58M42 10V58M58 10V58M74 10V58M90 10V58"/></g><g fill="#1E4F86"><rect x="14" y="70" width="8" height="18"/><rect x="28" y="76" width="8" height="12"/><rect x="42" y="66" width="8" height="22"/><rect x="56" y="72" width="8" height="16"/></g><rect x="70" y="62" width="8" height="26" fill="#FFC21A"/></svg></div>
+            <div class="slab" style="--i:4"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="none" stroke="#17A673" stroke-width="3"/><circle cx="50" cy="50" r="28" fill="none" stroke="#17A673" stroke-width="1"/><path d="M33 52L45 64L68 36" fill="none" stroke="#17A673" stroke-width="7" stroke-linejoin="miter"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <p class="capas__pill mono" id="pill">01 PROYECTO</p>
+      <p class="capas__hint mono">Haz scroll: cada capa es un servicio</p>
+    </div>
+    <div class="capas__lista">
+      <article class="capa" data-label="01 PROYECTO">
+        <span class="capa__n mono" aria-hidden="true">01</span>
+        <h3>Proyecto</h3>
+        <p class="capa__lead">Del concepto al plano que se puede construir.</p>
+        <p>Alcances, especificaciones y documentación para que todos construyan lo mismo.</p>
+        <ul class="ticks"><li>Alcances definidos</li><li>Documentos claros</li><li>Menos dudas en obra</li></ul>
+        <a class="lnk" href="#contacto" data-servicio="Proyecto">Esto es lo que necesito <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="capa" data-label="02 PLANEACIÓN">
+        <span class="capa__n mono" aria-hidden="true">02</span>
+        <h3>Planeación de obras</h3>
+        <p class="capa__lead">Un programa que la obra sí pueda cumplir.</p>
+        <p>Secuencia de actividades, recursos y tiempos en un plan ordenado.</p>
+        <ul class="ticks"><li>Programa de obra</li><li>Ruta de actividades</li><li>Recursos coordinados</li></ul>
+        <a class="lnk" href="#contacto" data-servicio="Planeación de obras">Quiero mi plan de obra <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="capa" data-label="03 CONTROL FÍSICO">
+        <span class="capa__n mono" aria-hidden="true">03</span>
+        <h3>Control físico</h3>
+        <p class="capa__lead">Lo que se construye frente a lo que se programó.</p>
+        <p>Control físico de obra: seguimiento del avance real en campo, contra el programa.</p>
+        <ul class="ticks"><li>Avance verificado</li><li>Desviaciones a tiempo</li><li>Bitácora al día</li></ul>
+        <a class="lnk" href="#contacto" data-servicio="Control físico">Quiero ver mi avance real <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="capa" data-label="04 CONTROL FINANCIERO">
+        <span class="capa__n mono" aria-hidden="true">04</span>
+        <h3>Control financiero</h3>
+        <p class="capa__lead">Cada peso, ligado a un avance.</p>
+        <p>Control financiero de obra: presupuesto, estimaciones y flujo conciliados con lo ejecutado.</p>
+        <ul class="ticks"><li>Presupuesto vigilado</li><li>Estimaciones con respaldo</li><li>Gasto bajo control</li></ul>
+        <a class="lnk" href="#contacto" data-servicio="Control financiero">Quiero cuentas claras <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="capa" data-label="05 SISTEMAS DE CALIDAD">
+        <span class="capa__n mono" aria-hidden="true">05</span>
+        <h3>Sistemas de calidad</h3>
+        <p class="capa__lead">Procesos que dejan evidencia.</p>
+        <p>Procedimientos, inspecciones y registros para que cada etapa se pueda demostrar.</p>
+        <ul class="ticks"><li>Procedimientos</li><li>Inspección y registro</li><li>Expediente completo</li></ul>
+        <a class="lnk" href="#contacto" data-servicio="Sistemas de calidad">Quiero calidad documentada <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6.6 MÉTODO -->
+<section id="metodo" class="metodo" data-pin aria-labelledby="t-metodo">
+  <div class="metodo__sticky">
+    <header class="metodo__head wrap">
+      <p class="over mono"><i class="blink"></i>MÉTODO · CINCO PASOS</p>
+      <h2 id="t-metodo">Cinco pasos para que tu obra no se descontrole.</h2>
+    </header>
+    <div class="metodo__vline" aria-hidden="true"><i></i></div>
+    <ol class="metodo__rail" id="rail">
+      <li class="paso rv"><span class="paso__n" aria-hidden="true">01</span><div class="paso__c"><h3>Escucho tu obra</h3><p>Entiendo qué vas a construir, con qué recursos y en qué plazos.</p></div></li>
+      <li class="paso rv"><span class="paso__n" aria-hidden="true">02</span><div class="paso__c"><h3>Ordeno el plan</h3><p>Proyecto, alcances y programa en un solo documento claro.</p></div></li>
+      <li class="paso rv"><span class="paso__n" aria-hidden="true">03</span><div class="paso__c"><h3>Controlo en campo</h3><p>El avance físico se verifica contra lo programado.</p></div></li>
+      <li class="paso rv"><span class="paso__n" aria-hidden="true">04</span><div class="paso__c"><h3>Cuadro el dinero</h3><p>Cada estimación va ligada a lo realmente ejecutado.</p></div></li>
+      <li class="paso rv"><span class="paso__n" aria-hidden="true">05</span><div class="paso__c"><h3>Cierro con evidencia</h3><p>Registros y pendientes resueltos: la obra se entrega documentada.</p></div></li>
+      <li class="paso paso--cta rv"><div class="paso__c"><a class="btn btn--p" href="#contacto" data-servicio="No lo sé aún">Quiero empezar por el paso 1 <span aria-hidden="true">→</span></a></div></li>
+    </ol>
+    <div class="metodo__linea" aria-hidden="true"><i class="metodo__fill"></i><span class="nodo"></span><span class="nodo"></span><span class="nodo"></span><span class="nodo"></span><span class="nodo"></span></div>
+  </div>
+</section>
+
+<!-- 6.7 CURVA S -->
+<section id="curva" class="curva sec" data-scrub aria-labelledby="t-curva">
+  <div class="wrap curva__grid">
+    <div class="curva__txt">
+      <p class="over mono rv"><i class="blink"></i>CONTROL FÍSICO Y FINANCIERO</p>
+      <h2 id="t-curva" class="rv">Tu obra, vista con claridad: avance físico y financiero en una sola gráfica.</h2>
+      <p class="rv">La curva S compara lo programado contra lo real. Cuando una línea se separa de la otra, se actúa a tiempo, no al final.</p>
+      <div class="toggles rv" role="group" aria-label="Mostrar u ocultar curvas">
+        <button type="button" class="tg" data-toggle="prog" aria-pressed="true"><i style="background:#9AA9B8"></i>Programado</button>
+        <button type="button" class="tg" data-toggle="fis" aria-pressed="true"><i style="background:#BFD6F2"></i>Físico</button>
+        <button type="button" class="tg" data-toggle="fin" aria-pressed="true"><i style="background:#FFC21A"></i>Financiero</button>
+      </div>
+      <ul class="mini">
+        <li class="rv"><b class="mono">DESVIACIÓN FÍSICA</b><span>El avance en campo se separa del programa y queda a la vista.</span></li>
+        <li class="rv"><b class="mono">DESVIACIÓN FINANCIERA</b><span>El gasto se compara contra lo ejecutado, no contra suposiciones.</span></li>
+        <li class="rv"><b class="mono">ACCIÓN CORRECTIVA</b><span>Se decide a tiempo qué ajustar para volver a la ruta.</span></li>
+      </ul>
+      <a class="btn btn--p rv" href="#contacto" data-wa-msg="Hola, quiero ver mi obra así de clara: avance físico y financiero">Quiero ver mi obra así de clara <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="curva__chart rv">
+      <svg viewBox="0 0 960 480" role="img" aria-label="Ilustración conceptual: curva S con tres líneas, programado, físico y financiero, y dos marcadores: desviación detectada y acción correctiva">
+        <g stroke="rgba(255,255,255,.1)" stroke-width="1"><path d="M60 60H900M60 150H900M60 240H900M60 330H900M60 420H900M60 60V420M200 60V420M340 60V420M480 60V420M620 60V420M760 60V420M900 60V420"/></g>
+        <g stroke="#8FA3B8" stroke-width="1.5" fill="none"><path d="M60 20V420H920"/><path d="M60 420V428M200 420V428M340 420V428M480 420V428M620 420V428M760 420V428M900 420V428"/></g>
+        <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#8FA3B8" letter-spacing="1.2"><text x="480" y="462" text-anchor="middle">TIEMPO DE OBRA</text><text transform="translate(18 240) rotate(-90)" text-anchor="middle">% ACUMULADO</text></g>
+        <g id="l-prog" class="ln"><path data-draw="0.05-0.4" pathLength="1" d="M60 420C260 410 330 330 480 240S760 80 900 60" fill="none" stroke="#9AA9B8" stroke-width="3" stroke-dasharray="1" id="c-prog"/></g>
+        <g id="l-fis" class="ln"><path data-draw="0.12-0.5" pathLength="1" d="M60 420C260 416 340 360 480 285S760 130 900 80" fill="none" stroke="#BFD6F2" stroke-width="4" id="c-fis"/></g>
+        <g id="l-fin" class="ln"><path data-draw="0.15-0.55" pathLength="1" d="M60 420C240 400 340 310 480 225S740 90 900 70" fill="none" stroke="#FFC21A" stroke-width="4" id="c-fin"/></g>
+        <circle class="dot" id="d-prog" r="6" fill="#9AA9B8"/><circle class="dot" id="d-fis" r="6" fill="#BFD6F2"/><circle class="dot" id="d-fin" r="6" fill="#FFC21A"/>
+        <g font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="1">
+          <g data-pop="0.5-0.6"><path d="M480 285V380" stroke="#FF7A59" stroke-dasharray="4 4" fill="none"/><circle cx="480" cy="285" r="9" fill="#FF7A59"/><circle cx="480" cy="285" r="16" fill="none" stroke="#FF7A59"/><text x="480" y="404" fill="#FF7A59" text-anchor="middle">DESVIACIÓN DETECTADA</text></g>
+          <g data-pop="0.6-0.7"><path d="M640 175V110" stroke="#17A673" stroke-dasharray="4 4" fill="none"/><circle cx="640" cy="175" r="9" fill="#17A673"/><circle cx="640" cy="175" r="16" fill="none" stroke="#17A673"/><text x="640" y="98" fill="#17A673" text-anchor="middle">ACCIÓN CORRECTIVA</text></g>
+        </g>
+      </svg>
+      <p class="mono curva__nota">ILUSTRACIÓN CONCEPTUAL · NO CORRESPONDE A UNA OBRA REAL</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6.8 EXPEDIENTE -->
+<section id="expediente" class="exp sec" aria-labelledby="t-exp">
+  <div class="wrap exp__grid">
+    <div class="exp__txt">
+      <p class="over mono rv"><i class="blink"></i>EXPEDIENTE DE OBRA</p>
+      <h2 id="t-exp" class="rv">Una obra bien cerrada se ve así: expediente completo.</h2>
+      <div class="tabs rv" role="tablist" aria-label="Etapas del expediente">
+        <button type="button" role="tab" id="tab-0" aria-controls="pn-0" aria-selected="true">Antes de construir</button>
+        <button type="button" role="tab" id="tab-1" aria-controls="pn-1" aria-selected="false" tabindex="-1">Durante la obra</button>
+        <button type="button" role="tab" id="tab-2" aria-controls="pn-2" aria-selected="false" tabindex="-1">Al entregar</button>
+      </div>
+      <a class="btn btn--p rv" href="#contacto" data-wa-msg="Hola, quiero este orden en mi obra: expediente completo">Quiero este orden en mi obra <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="exp__doc rv" id="docWrap">
+      <div class="doc" id="doc">
+        <div class="doc__cab mono"><span>EXPEDIENTE DE OBRA · SSCal</span><span>HOJA 01</span></div>
+        <div class="doc__body">
+          <div class="doc__ring"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(11,42,74,.12)" stroke-width="6"/><circle id="ring" cx="32" cy="32" r="26" fill="none" stroke="#17A673" stroke-width="6" stroke-linecap="butt" stroke-dasharray="163.4" stroke-dashoffset="163.4" transform="rotate(-90 32 32)"/></svg><span class="mono" id="ringT">0 de 4 puntos</span></div>
+          <ul class="chk" id="pn-0" role="tabpanel" aria-labelledby="tab-0"><li>Proyecto y especificaciones revisados</li><li>Alcances y programa de obra definidos</li><li>Presupuesto base conciliado con el proyecto</li><li>Responsables y registros acordados</li></ul>
+          <ul class="chk" id="pn-1" role="tabpanel" aria-labelledby="tab-1"><li>Avance físico verificado en campo</li><li>Materiales y procesos con registro</li><li>Estimaciones ligadas al avance real</li><li>Cambios autorizados por escrito</li></ul>
+          <ul class="chk" id="pn-2" role="tabpanel" aria-labelledby="tab-2"><li>Pendientes cerrados</li><li>Cuentas conciliadas con lo ejecutado</li><li>Expediente de obra completo</li><li>Entrega con evidencia</li></ul>
+        </div>
+        <div class="sello" aria-hidden="true"><span>CONFORME</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6.9 PERFILES -->
+<section id="perfiles" class="perf sec" aria-labelledby="t-perf">
+  <div class="wrap">
+    <p class="over mono rv"><i class="blink"></i>PERFILES</p>
+    <h2 id="t-perf" class="rv">¿En qué momento está tu obra?</h2>
+    <ul class="perf__grid">
+      <li class="rv"><article class="perfil" data-spot><i class="cintita" aria-hidden="true"></i><span class="perfil__n mono" aria-hidden="true">01</span><h3>Voy a construir o remodelar</h3><p>Quiero saber qué se necesita, en cuánto tiempo y cómo vigilar que se cumpla.</p><a class="lnk" href="#contacto" data-wa-msg="Hola, voy a construir o remodelar y quiero saber qué se necesita, en cuánto tiempo y cómo vigilar que se cumpla">Es mi caso <span aria-hidden="true">→</span></a></article></li>
+      <li class="rv" style="--d:80ms"><article class="perfil" data-spot><i class="cintita" aria-hidden="true"></i><span class="perfil__n mono" aria-hidden="true">02</span><h3>Mi obra ya está en marcha</h3><p>Siento que se me va el control del avance o del gasto.</p><a class="lnk" href="#contacto" data-wa-msg="Hola, mi obra ya está en marcha y siento que se me va el control del avance o del gasto">Es mi caso <span aria-hidden="true">→</span></a></article></li>
+      <li class="rv" style="--d:160ms"><article class="perfil" data-spot><i class="cintita" aria-hidden="true"></i><span class="perfil__n mono" aria-hidden="true">03</span><h3>Soy contratista o constructor</h3><p>Quiero procesos claros y evidencia para entregar sin discusiones.</p><a class="lnk" href="#contacto" data-wa-msg="Hola, soy contratista o constructor y quiero procesos claros y evidencia para entregar sin discusiones">Es mi caso <span aria-hidden="true">→</span></a></article></li>
+      <li class="rv" style="--d:240ms"><article class="perfil" data-spot><i class="cintita" aria-hidden="true"></i><span class="perfil__n mono" aria-hidden="true">04</span><h3>Superviso obras</h3><p>Necesito un sistema para registrar y dar seguimiento.</p><a class="lnk" href="#contacto" data-wa-msg="Hola, superviso obras y necesito un sistema para registrar y dar seguimiento">Es mi caso <span aria-hidden="true">→</span></a></article></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6.10 QUIÉN -->
+<section id="quien" class="quien sec" aria-labelledby="t-quien">
+  <div class="wrap quien__grid">
+    <div class="brujula rv" aria-hidden="true">
+      <div class="br br--1"></div><div class="br br--2"></div>
+      <svg viewBox="0 0 320 320"><circle cx="160" cy="160" r="104" fill="none" stroke="#0B2A4A" stroke-width="1.5"/><circle cx="160" cy="160" r="60" fill="#fff" stroke="#0B2A4A" stroke-width="1.5"/><text x="160" y="184" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="64" fill="#0B2A4A">SS</text><g stroke="#FFC21A" stroke-width="5"><path d="M160 6V28M160 292V314M6 160H28M292 160H314"/></g></svg>
+    </div>
+    <div class="quien__txt">
+      <p class="over mono rv"><i class="blink"></i>QUIÉN ESTÁ DETRÁS</p>
+      <h2 id="t-quien" class="rv">Detrás de SSCal hay una persona que responde por tu obra.</h2>
+      <p class="rv"><strong>SSCal · Servicios en Sistemas de Calidad en Construcción.</strong> Soy Salvador Silva Contreras. Trabajo como persona física con actividad empresarial desde la Ciudad de México, acompañando proyectos, planeación y control de obra. Trato directo, sin intermediarios.</p>
+      <dl class="caj rv" id="caj">
+        <div style="--k:0"><dt class="mono">TITULAR</dt><dd>Salvador Silva Contreras</dd></div>
+        <div style="--k:1"><dt class="mono">RÉGIMEN</dt><dd>Persona física con actividad empresarial</dd></div>
+        <div style="--k:2"><dt class="mono">BASE</dt><dd>Ciudad de México</dd></div>
+        <div style="--k:3"><dt class="mono">HORARIO</dt><dd>8:00 a 19:00 h</dd></div>
+        <div style="--k:4"><dt class="mono">CONTACTO</dt><dd>WhatsApp 55 7500 8779</dd></div>
+        <div style="--k:5"><dt class="mono">ESPECIALIDAD</dt><dd>Sistemas de calidad en construcción</dd></div>
+      </dl>
+      <a class="btn btn--s rv" href="#contacto" data-wa-msg="Hola Salvador, prefiero platicar directo con usted sobre mi obra">Prefiero platicar directo con usted</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6.11 FAQ -->
+<section id="faq" class="faq sec" aria-labelledby="t-faq">
+  <div class="wrap faq__in">
+    <p class="over mono rv"><i class="blink"></i>PREGUNTAS FRECUENTES</p>
+    <h2 id="t-faq" class="rv">Lo que casi todos preguntan antes de empezar.</h2>
+    <div class="acc">
+      <div class="acc__i rv"><h3><button type="button" aria-expanded="false" aria-controls="a1" id="q1"><span>¿Qué servicios ofrece SSCal?</span><i aria-hidden="true"></i></button></h3><div class="acc__p" id="a1" role="region" aria-labelledby="q1"><div><p>Proyectos, planeación de obras, control físico y financiero y sistemas de calidad en construcción.</p></div></div></div>
+      <div class="acc__i rv"><h3><button type="button" aria-expanded="false" aria-controls="a2" id="q2"><span>¿Desde dónde atiende?</span><i aria-hidden="true"></i></button></h3><div class="acc__p" id="a2" role="region" aria-labelledby="q2"><div><p>Desde la Ciudad de México; cuéntame dónde está tu obra y revisamos cómo apoyarte.</p></div></div></div>
+      <div class="acc__i rv"><h3><button type="button" aria-expanded="false" aria-controls="a3" id="q3"><span>¿Cómo empiezo?</span><i aria-hidden="true"></i></button></h3><div class="acc__p" id="a3" role="region" aria-labelledby="q3"><div><p>Escríbeme por WhatsApp con qué vas a construir y en qué etapa estás; con eso decidimos el siguiente paso.</p></div></div></div>
+      <div class="acc__i rv"><h3><button type="button" aria-expanded="false" aria-controls="a4" id="q4"><span>¿Cuál es el horario de atención?</span><i aria-hidden="true"></i></button></h3><div class="acc__p" id="a4" role="region" aria-labelledby="q4"><div><p>De 8:00 a 19:00 h.</p></div></div></div>
+      <div class="acc__i rv"><h3><button type="button" aria-expanded="false" aria-controls="a5" id="q5"><span>¿Puedo pedir apoyo si mi obra ya empezó?</span><i aria-hidden="true"></i></button></h3><div class="acc__p" id="a5" role="region" aria-labelledby="q5"><div><p>El control físico y financiero se puede incorporar en una obra en marcha; lo revisamos caso por caso.</p></div></div></div>
+    </div>
+    <a class="btn btn--s rv" href="#contacto" data-wa-msg="Hola, tengo una duda sobre los servicios de SSCal">Aún tengo una duda</a>
+  </div>
+</section>
+
+<!-- 6.12 CONTACTO -->
+<section id="contacto" class="cont sec" aria-labelledby="t-cont">
+  <div class="wrap cont__grid">
+    <div class="cont__txt">
+      <p class="over mono rv"><i class="blink"></i>CONTACTO</p>
+      <h2 id="t-cont" class="cont__h rv">¿Listo para que tu obra salga como se proyectó?<i class="blink blink--lg" aria-hidden="true"></i></h2>
+      <ul class="cards">
+        <li class="rv"><a href="tel:+525575008779" data-hover><span class="mono">TELÉFONO</span><b>55 7500 8779</b></a></li>
+        <li class="rv" data-wa><a href="#contacto" data-wa-msg="Hola, quiero platicar sobre mi obra" data-hover><span class="mono">WHATSAPP</span><b>Escríbeme ahora</b></a></li>
+        <li class="rv"><a href="mailto:sbconstruccionesmexico@gmail.com" data-hover><span class="mono">CORREO</span><b>sbconstruccionesmexico@gmail.com</b></a></li>
+        <li class="rv"><div><span class="mono">UBICACIÓN Y HORARIO</span><b>Ciudad de México · 8:00 a 19:00 h</b></div></li>
+      </ul>
+      <p class="cont__red rv">También en Facebook y Telegram como Salvador Silva Contreras.</p>
+    </div>
+    <div class="form rv" id="formBox" data-wa>
+      <form id="form" novalidate>
+        <div class="f"><input id="f-nombre" name="nombre" type="text" placeholder=" " autocomplete="name" required><label for="f-nombre">Nombre</label><span class="err" aria-live="polite"></span></div>
+        <div class="f f--sel"><select id="f-tipo" name="tipo" required><option value="" selected></option><option>Construcción nueva</option><option>Remodelación o ampliación</option><option>Obra en marcha</option><option>Otro</option></select><label for="f-tipo">¿Qué vas a construir?</label><span class="err" aria-live="polite"></span></div>
+        <div class="f f--sel"><select id="f-serv" name="servicio"><option value="" selected></option><option>Proyecto</option><option>Planeación de obras</option><option>Control físico</option><option>Control financiero</option><option>Sistemas de calidad</option><option>No lo sé aún</option></select><label for="f-serv">Servicio de interés</label></div>
+        <div class="f"><input id="f-zona" name="zona" type="text" placeholder=" " autocomplete="address-level2"><label for="f-zona">Zona de la obra</label></div>
+        <div class="f"><textarea id="f-msg" name="mensaje" rows="3" placeholder=" "></textarea><label for="f-msg">Mensaje (opcional)</label></div>
+        <button class="btn btn--p btn--full" type="submit">Estoy listo, quiero mi asesoría por WhatsApp</button>
+        <p class="form__ok" id="formOk" role="status" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#17A673" stroke-width="2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#17A673" stroke-width="2.4"/></svg>Te abrimos WhatsApp</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 6.13 FOOTER -->
+<footer class="foot" data-scrub>
+  <div class="wrap">
+    <p class="foot__big" aria-hidden="true">SSCal</p>
+    <div class="foot__cols">
+      <div>
+        <a class="logo logo--d" href="#inicio" aria-label="SSCal, volver al inicio"><svg class="logo__m" viewBox="0 0 40 40" aria-hidden="true" style="--lg-bg:#fff;--lg-fg:#0B2A4A"><use href="#logo"/></svg><span class="logo__t"><b>SSCal</b><small class="mono">SISTEMAS DE CALIDAD EN CONSTRUCCIÓN</small></span></a>
+        <p class="foot__f">Sistemas de calidad en construcción. CDMX.</p>
+      </div>
+      <nav aria-label="Pie de página"><span class="mono">NAVEGACIÓN</span><a href="#capas">Servicios</a><a href="#metodo">Método</a><a href="#curva">Control</a><a href="#faq">Preguntas</a></nav>
+      <div><span class="mono">CONTACTO</span><a href="tel:+525575008779">55 7500 8779</a><a href="mailto:sbconstruccionesmexico@gmail.com">sbconstruccionesmexico@gmail.com</a><p>8:00 a 19:00 h</p></div>
+      <div class="foot__caj"><span class="mono">© 2026 SSCal · Servicios en Sistemas de Calidad en Construcción</span><p>Persona física con actividad empresarial</p><a class="up" href="#inicio" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp flotante -->
+<a class="wa" id="wa" href="#contacto" data-wa-msg="Hola, quiero platicar sobre mi obra" aria-label="Escribir por WhatsApp">
+  <span class="wa__tip" id="waTip">¿Platicamos de tu obra?</span>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.55 4.2 1.6 6.03L4 29l8.1-1.56a12 12 0 0 0 3.94.66C22.68 28.1 28 22.7 28 16.06 28 9.4 22.68 3 16.04 3zm0 22.1c-1.2 0-2.37-.32-3.4-.93l-.24-.15-4.8.92.95-4.68-.16-.25a9.1 9.1 0 0 1-1.4-4.87c0-5.02 4.1-9.1 9.15-9.1 5.02 0 9.1 4.08 9.1 9.1 0 5.04-4.08 9.96-9.2 9.96zm5-6.8c-.27-.14-1.62-.8-1.87-.9-.25-.09-.43-.14-.62.14-.18.27-.7.9-.86 1.08-.16.18-.32.2-.6.07-.27-.14-1.15-.42-2.2-1.35-.8-.72-1.35-1.6-1.5-1.87-.16-.27-.02-.42.12-.55.12-.12.27-.32.4-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.62-1.5-.85-2.05-.22-.54-.45-.46-.62-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.96.94-.96 2.3 0 1.35.98 2.66 1.12 2.84.14.18 1.93 2.95 4.68 4.13.65.28 1.16.45 1.56.58.66.2 1.25.18 1.72.1.52-.08 1.62-.66 1.85-1.3.23-.64.23-1.19.16-1.3-.07-.12-.25-.2-.52-.34z"/></svg>
+</a>
+
+</body>
+</html>
