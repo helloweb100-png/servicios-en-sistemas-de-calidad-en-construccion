@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="SSCal">
 <meta property="og:title" content="SSCal | Sistemas de calidad, control y planeación de obra en CDMX">
 <meta property="og:description" content="Proyectos, planeación de obras y control físico y financiero bajo un sistema de calidad. Atención directa en CDMX.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%230B2A4A'/%3E%3Cpath d='M11 13H27V21H13V29H29' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Crect x='29' y='29' width='6' height='6' fill='%23FFC21A'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -51,21 +51,12 @@ setTimeout(function(){ if(!window.__sscal){ document.documentElement.classList.a
 </head>
 <body>
 
-<!-- Sprite: logo provisional -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="logo" viewBox="0 0 40 40">
-    <rect width="40" height="40" rx="6" style="fill:var(--lg-bg,#0B2A4A)"/>
-    <path d="M11 13H27V21H13V29H29" fill="none" stroke-width="4" stroke-linejoin="miter" style="stroke:var(--lg-fg,#fff)"/>
-    <rect x="29" y="29" width="6" height="6" fill="#FFC21A"/>
-  </symbol>
-</svg>
-
 <a class="skip" href="#manifiesto">Saltar al contenido</a>
 
 <!-- Cargador -->
 <div id="cargador" role="status" aria-live="polite">
   <div class="cargador__in">
-    <svg class="cargador__logo" viewBox="0 0 40 40" aria-hidden="true" style="--lg-bg:#fff;--lg-fg:#0B2A4A"><use href="#logo"/></svg>
+    <img class="cargador__img" src="img/logo-sscal.png" alt="SSCal" width="391" height="158">
     <div class="vial" aria-hidden="true"><i class="vial__m"></i><i class="vial__m"></i><span class="burbuja"></span></div>
     <p class="cargador__t mono" id="cargadorT">Preparando el expediente</p>
   </div>
@@ -79,8 +70,8 @@ setTimeout(function(){ if(!window.__sscal){ document.documentElement.classList.a
 <header class="hdr" id="hdr">
   <div class="hdr__in">
     <a class="logo" href="#inicio" aria-label="SSCal, ir al inicio">
-      <svg class="logo__m" viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg>
-      <span class="logo__t"><b>SSCal</b><small class="mono">SISTEMAS DE CALIDAD EN CONSTRUCCIÓN</small></span>
+      <img class="logo__img" src="img/logo-sscal.png" alt="SSCal" width="391" height="158">
+      <span class="logo__t"><small class="mono">SISTEMAS DE CALIDAD EN CONSTRUCCIÓN</small></span>
     </a>
     <nav class="nav" aria-label="Principal">
       <a href="#capas">Servicios</a>
@@ -374,6 +365,20 @@ setTimeout(function(){ if(!window.__sscal){ document.documentElement.classList.a
   </div>
 </section>
 
+<!-- GALERÍA -->
+<section id="galeria" class="gal sec" aria-labelledby="t-gal">
+  <div class="wrap">
+    <p class="over mono rv"><i class="blink"></i>GALERÍA</p>
+    <h2 id="t-gal" class="rv">Calidad, tiempo y costo, en una misma obra.</h2>
+    <ul class="gal__grid">
+      <li class="rv"><figure class="gal__fig"><div class="gal__img"><img src="img/galeria-tiempo-costo-calidad.jpg" alt="Ilustración de un triángulo con las palabras tiempo, costo y calidad" width="459" height="324" loading="lazy" decoding="async"></div><figcaption class="mono">Tiempo, costo y calidad</figcaption></figure></li>
+      <li class="rv" style="--d:80ms"><figure class="gal__fig"><div class="gal__img"><img src="img/galeria-calidad-vs-precio.jpg" alt="Ilustración de una balanza con la calidad de un lado y el precio del otro" width="320" height="206" loading="lazy" decoding="async"></div><figcaption class="mono">Calidad frente a precio</figcaption></figure></li>
+      <li class="rv" style="--d:160ms"><figure class="gal__fig"><div class="gal__img"><img src="img/galeria-herramientas-obra.jpg" alt="Ilustración de herramientas y equipo de construcción: revolvedora, martillos y compactadora" width="225" height="225" loading="lazy" decoding="async"></div><figcaption class="mono">Herramienta y equipo</figcaption></figure></li>
+      <li class="rv" style="--d:240ms"><figure class="gal__fig"><div class="gal__img"><img src="img/galeria-excavadora.gif" alt="Ilustración de una excavadora amarilla" width="225" height="182" loading="lazy" decoding="async"></div><figcaption class="mono">Maquinaria</figcaption></figure></li>
+    </ul>
+  </div>
+</section>
+
 <!-- 6.10 QUIÉN -->
 <section id="quien" class="quien sec" aria-labelledby="t-quien">
   <div class="wrap quien__grid">
@@ -450,7 +455,7 @@ setTimeout(function(){ if(!window.__sscal){ document.documentElement.classList.a
     <p class="foot__big" aria-hidden="true">SSCal</p>
     <div class="foot__cols">
       <div>
-        <a class="logo logo--d" href="#inicio" aria-label="SSCal, volver al inicio"><svg class="logo__m" viewBox="0 0 40 40" aria-hidden="true" style="--lg-bg:#fff;--lg-fg:#0B2A4A"><use href="#logo"/></svg><span class="logo__t"><b>SSCal</b><small class="mono">SISTEMAS DE CALIDAD EN CONSTRUCCIÓN</small></span></a>
+        <a class="logo logo--d" href="#inicio" aria-label="SSCal, volver al inicio"><img class="logo__img" src="img/logo-sscal.png" alt="SSCal" width="391" height="158"><span class="logo__t"><small class="mono">SISTEMAS DE CALIDAD EN CONSTRUCCIÓN</small></span></a>
         <p class="foot__f">Sistemas de calidad en construcción. CDMX.</p>
       </div>
       <nav aria-label="Pie de página"><span class="mono">NAVEGACIÓN</span><a href="#capas">Servicios</a><a href="#metodo">Método</a><a href="#curva">Control</a><a href="#faq">Preguntas</a></nav>

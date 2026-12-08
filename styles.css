@@ -515,3 +515,24 @@ h3{font-size:clamp(1.25rem,2.6vw,1.75rem);line-height:1.08}
   .js .ck circle,.js .ck path{stroke-dashoffset:0}
   .js .caj>div::before{transform:scaleX(1)}
 }
+
+/* ---------- LOGO REAL + GALERÍA (añadido) ---------- */
+.logo__img{height:44px;width:auto;flex:none}
+.logo__t small:only-child{margin-top:0}
+.logo--d .logo__img{height:46px;padding:.4rem .75rem;background:#fff;border-radius:10px}
+.cargador__img{height:72px;width:auto;padding:.8rem 1.1rem;background:#fff;border-radius:14px}
+.gal{background:var(--blanco)}
+.gal h2{max-width:18ch;margin-bottom:2.5rem}
+.gal__grid{display:grid;grid-template-columns:1fr;gap:1.1rem}
+.gal__fig{margin:0;height:100%;display:flex;flex-direction:column;background:#fff;border:1px solid var(--linea);border-radius:20px;overflow:hidden}
+.gal__img{display:flex;align-items:center;justify-content:center;height:220px;padding:1rem}
+.gal__img img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.gal__fig figcaption{padding:.9rem 1.2rem;border-top:1px solid var(--linea);color:var(--azul)}
+@media (min-width:720px){
+  .gal__grid{grid-template-columns:repeat(2,1fr);gap:1.4rem}
+  .gal__img{height:260px}
+}
+@media (min-width:1024px){
+  .gal__grid{grid-template-columns:repeat(4,1fr)}
+  .gal__img{height:240px}
+}
