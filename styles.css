@@ -523,16 +523,18 @@ h3{font-size:clamp(1.25rem,2.6vw,1.75rem);line-height:1.08}
 .cargador__img{height:72px;width:auto;padding:.8rem 1.1rem;background:#fff;border-radius:14px}
 .gal{background:var(--blanco)}
 .gal h2{max-width:18ch;margin-bottom:2.5rem}
-.gal__grid{display:grid;grid-template-columns:1fr;gap:1.1rem}
-.gal__fig{margin:0;height:100%;display:flex;flex-direction:column;background:#fff;border:1px solid var(--linea);border-radius:20px;overflow:hidden}
-.gal__img{display:flex;align-items:center;justify-content:center;height:220px;padding:1rem}
-.gal__img img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
-.gal__fig figcaption{padding:.9rem 1.2rem;border-top:1px solid var(--linea);color:var(--azul)}
-@media (min-width:720px){
-  .gal__grid{grid-template-columns:repeat(2,1fr);gap:1.4rem}
-  .gal__img{height:260px}
-}
-@media (min-width:1024px){
-  .gal__grid{grid-template-columns:repeat(4,1fr)}
-  .gal__img{height:240px}
+.obras{display:grid;gap:2.6rem}
+.obra{display:grid;gap:1rem;padding-top:1.4rem;border-top:1px solid var(--linea)}
+.obra__n{display:block;color:var(--azul);margin-bottom:.6rem}
+.obra h3{margin-bottom:.45rem;max-width:24ch}
+.obra__info p{color:var(--texto-suave)}
+.obra__fotos{display:grid;gap:.5rem;min-width:0}
+/* Móvil: cada fila de fotos se desliza de lado */
+.obra__fila{display:flex;gap:.5rem;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.obra__fila img{flex:none;height:200px;width:auto;max-width:none;border-radius:10px;background:var(--concreto-200)}
+@media (min-width:900px){
+  .obra{grid-template-columns:minmax(220px,1fr) 2.6fr;gap:2.5rem;align-items:start}
+  /* Escritorio: fila justificada, misma altura y sin recortar; tope de alto para no agrandar de más */
+  .obra__fila{overflow:visible;max-width:calc(var(--s) * 300px)}
+  .obra__fila img{flex:var(--r) 1 0;width:0;min-width:0;height:auto;aspect-ratio:var(--r)}
 }

@@ -7,3 +7,9 @@ Thumbs.db
 .DS_Store
 *.log
 .cache/
+
+# Archivos originales del cliente (no se publican)
+*.pptx
+*.ppsx
+*.ppsm
+*.ppt

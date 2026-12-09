@@ -5,3 +5,9 @@ node_modules
 *.log
 Thumbs.db
 .DS_Store
+
+# Archivos originales del cliente (no se publican)
+*.pptx
+*.ppsx
+*.ppsm
+*.ppt
